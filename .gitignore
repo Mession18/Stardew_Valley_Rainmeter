@@ -15,3 +15,5 @@ src/StardewUI/@Resources/Tools/*.exe
 src/StardewUI/@Resources/Tools/*.dll
 src/StardewUI/@Resources/Tools/project.txt
 src/StardewUI/@Resources/Project.inc
+
+publish/
