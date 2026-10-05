@@ -1,0 +1,57 @@
+{
+  "version": "1.0.1",
+  "published": true,
+  "verified_at": "2026-10-04T16:02:16.543148+00:00",
+  "repository": "Mession18/Stardew_Valley_Rainmeter",
+  "repository_private": true,
+  "tag": "v1.0.1",
+  "commit": "4f7ed75940cdbc099e4e96ccf69613079171aabd",
+  "release_id": 403094082,
+  "release_url": "https://github.com/Mession18/Stardew_Valley_Rainmeter/releases/tag/v1.0.1",
+  "assets": [
+    {
+      "name": "INSTALL.txt",
+      "bytes": 1882,
+      "sha256": "224979a0d24aae598250ed8dc2b5cd624ad69b88135f1fdf04f902b89f130e50",
+      "download_verified": true,
+      "url": "https://github.com/Mession18/Stardew_Valley_Rainmeter/releases/download/v1.0.1/INSTALL.txt"
+    },
+    {
+      "name": "RELEASE_MANIFEST.json",
+      "bytes": 1240,
+      "sha256": "f5ecef3c9cdc313cb6811a1ff4de59ed5b8fc45b9ed64f404def5e265c504d3b",
+      "download_verified": true,
+      "url": "https://github.com/Mession18/Stardew_Valley_Rainmeter/releases/download/v1.0.1/RELEASE_MANIFEST.json"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 382,
+      "sha256": "935df73f68b77be21758f8449a7ed0f7816b8b73b08c37722c16ab08427e10cf",
+      "download_verified": true,
+      "url": "https://github.com/Mession18/Stardew_Valley_Rainmeter/releases/download/v1.0.1/SHA256SUMS.txt"
+    },
+    {
+      "name": "Stardew_Valley_Rainmeter-1.0.1-source.zip",
+      "bytes": 14378162,
+      "sha256": "96d36f1e314a79fc8daae052878a33ef951ad87e8cf4176ce8081231cb5cf501",
+      "download_verified": true,
+      "url": "https://github.com/Mession18/Stardew_Valley_Rainmeter/releases/download/v1.0.1/Stardew_Valley_Rainmeter-1.0.1-source.zip"
+    },
+    {
+      "name": "Stardew_Valley_Rainmeter-1.0.1.rmskin",
+      "bytes": 14010899,
+      "sha256": "bf45c4d1e9e01c0a4e58f989d657dbe00b63c6fbb525d5d6ce130e169c56fb10",
+      "download_verified": true,
+      "url": "https://github.com/Mession18/Stardew_Valley_Rainmeter/releases/download/v1.0.1/Stardew_Valley_Rainmeter-1.0.1.rmskin"
+    }
+  ],
+  "download_hashes_verified": true,
+  "local_installed_hash": "869cc533d10bdb6f7e2a955bf6741b2fb5c53468d43d4bd31126192ed075ad17",
+  "local_deployed": true,
+  "font_files": 0,
+  "private_state_files": 0,
+  "installed_suites": 18,
+  "package_suites": 13,
+  "clean_source_suites": 15,
+  "verification_directory": "C:\\Users\\Mession\\Desktop\\Rainmeter\\StardewUI\\builds\\release-download-check-20261005-000211"
+}

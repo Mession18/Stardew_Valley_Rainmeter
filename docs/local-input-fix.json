@@ -1,0 +1,43 @@
+{
+  "at": "2026-10-05T00:42:11.295276",
+  "local_revision": "1.0.1-inputfix",
+  "deployed": true,
+  "github_changed": true,
+  "helper_sha256": "1a59377dc6bc7f6805be06cdf304b00daf30acee0ed8a398843498244246d52d",
+  "native_sha256": "916931f3c27cb93f154fc22c1473bfc16d3fa7f08be36985ac9717ddfdc05f71",
+  "user_task_bytes_preserved": true,
+  "scale_weather_preserved": true,
+  "positions_and_locks_preserved": true,
+  "normal_rainmeter_restart": true,
+  "regression_suites": 16,
+  "actual_input_test": "C:\\Users\\Mession\\Desktop\\Rainmeter\\StardewUI\\tests\\results\\input-regression-20261005-004748",
+  "backup": "C:\\Users\\Mession\\Desktop\\Rainmeter\\StardewUI\\backups\\inputfix-runtime-20261005-004206",
+  "temporary_probe_plugins_removed": [
+    "MessionInputProbe002401.dll",
+    "MessionInputProbe002910.dll",
+    "MessionInputProbe003055.dll",
+    "MessionInputProbe003237.dll",
+    "MessionInputProbe003708.dll"
+  ],
+  "verified_at": "2026-10-05T00:54:40.476643",
+  "candidate_suites": 16,
+  "installed_suites": 16,
+  "installed_buttons": {
+    "real_installed_add_button": true,
+    "editor_visible_on_screen": true,
+    "same_panel_rectangle": true,
+    "return_to_list": true,
+    "real_installed_filter_button": true,
+    "filter_outside_close": true,
+    "actual_window_hit_check": true,
+    "user_tasks_unchanged": true,
+    "user_filter_unchanged": true,
+    "screenshots": "C:\\Users\\Mession\\Desktop\\Rainmeter\\StardewUI\\tests\\results\\installed-buttons-20261005-005056"
+  },
+  "task_bytes_still_preserved": true,
+  "release_published": false,
+  "test_note": "一次安装版缩放草稿文本保留断言失败，未采集当时内容，原因未确认；未删改该断言，随后完整16组复测退出码均为0。原始失败日志保留。",
+  "source_runtime_skins_match": true,
+  "source_uploaded": true,
+  "source_commit": "217a5a0fb5bfb8cf81e7c43fe32eff87183b36a5"
+}

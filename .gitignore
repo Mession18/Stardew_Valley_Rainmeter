@@ -1,0 +1,17 @@
+# Private state and generated output
+data/
+backups/
+archive/
+builds/
+logs/
+previews/
+tests/results/
+**/__pycache__/
+**/bin/
+**/obj/
+config/deployment.json
+config/plugin-owner.json
+src/StardewUI/@Resources/Tools/*.exe
+src/StardewUI/@Resources/Tools/*.dll
+src/StardewUI/@Resources/Tools/project.txt
+src/StardewUI/@Resources/Project.inc

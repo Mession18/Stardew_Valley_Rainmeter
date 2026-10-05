@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-04T18:35:26.839222",
+  "planned_files": 95085,
+  "planned_bytes": 1032331076,
+  "preserved_backups": [
+    "C:\\Users\\Mession\\Desktop\\Rainmeter\\StardewUI\\backups\\release-0.16.0-20261004-182059",
+    "C:\\Users\\Mession\\Desktop\\Rainmeter\\StardewUI\\backups\\pre-refactor-20261004-180009.zip",
+    "C:\\Users\\Mession\\Desktop\\Rainmeter\\StardewUI\\backups\\tasks15-release-20261004-172059"
+  ],
+  "archived_file_count": 95085,
+  "removed_archived_originals": 95085,
+  "retained_changed": [],
+  "archive": "C:\\Users\\Mession\\Desktop\\Rainmeter\\StardewUI\\archive\\history-before-0.16-20261004-183527.zip",
+  "archive_bytes": 597922567,
+  "deleted_cache_files": 6093,
+  "deleted_cache_bytes": 55766581,
+  "reclaimed_bytes": 527813022,
+  "completed": true,
+  "duplicate_audit_manifest_bytes_removed": 37637932
+}

@@ -1,0 +1,114 @@
+{
+  "directories": {
+    "AGENTS.md": [
+      1,
+      22404
+    ],
+    "Deploy.cmd": [
+      1,
+      213
+    ],
+    "README.md": [
+      1,
+      14532
+    ],
+    "Restore.cmd": [
+      1,
+      204
+    ],
+    "assets": [
+      85,
+      119970503
+    ],
+    "backups": [
+      65811,
+      594216813
+    ],
+    "builds": [
+      11638,
+      44761829
+    ],
+    "config": [
+      2,
+      891
+    ],
+    "data": [
+      33,
+      23258
+    ],
+    "docs": [
+      68,
+      100626
+    ],
+    "logs": [
+      1,
+      6365
+    ],
+    "previews": [
+      43,
+      35909364
+    ],
+    "src": [
+      11179,
+      37053516
+    ],
+    "tests": [
+      6934,
+      180553486
+    ],
+    "tools": [
+      280,
+      28169896
+    ]
+  },
+  "source_image_families": {
+    "check-mark.png": 1,
+    "checked.png": 1,
+    "classic-pointer-N.png": 721,
+    "clock-Nh.png": 1,
+    "clock-bodyN.png": 1,
+    "clock-classic.png": 1,
+    "clock-day.png": 1,
+    "clock-night.png": 1,
+    "clock-scaled.png": 1,
+    "clock.png": 1,
+    "close.png": 1,
+    "dial-plateN.png": 1,
+    "dialN-pointer-N.png": 721,
+    "hotbar-tab-N-N.png": 6,
+    "hotbar.png": 1,
+    "moonN-n-N.png": 64,
+    "moonN-s-N.png": 64,
+    "panel.png": 1,
+    "pointer-N.png": 181,
+    "pointer.png": 1,
+    "quest-holderN.png": 1,
+    "quest-markN.png": 1,
+    "quest-ping-N.png": 2,
+    "quest-scaled.png": 1,
+    "quest.png": 1,
+    "row.png": 1,
+    "season-N.png": 4,
+    "slot-selected.png": 1,
+    "slot.png": 1,
+    "unchecked.png": 1,
+    "uptime-frame.png": 1,
+    "weather-cloudy.png": 1,
+    "weather-fog.png": 1,
+    "weather-rain.png": 1,
+    "weather-snow.png": 1,
+    "weather-storm.png": 1,
+    "weather-sunny.png": 1,
+    "weather-unknown.png": 1,
+    "Type\\calendarN-N-N-N.png": 5124,
+    "Type\\clockN-N-N.png": 2880,
+    "Type\\date-N-N.png": 217,
+    "Type\\time-N.png": 10,
+    "Type\\time-colon.png": 1,
+    "Type\\time-d.png": 1,
+    "Type\\up-N.png": 10,
+    "Type\\up-colon.png": 1,
+    "Type\\up-d.png": 1
+  },
+  "errors": []
+}

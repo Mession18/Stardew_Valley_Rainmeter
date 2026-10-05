@@ -1,0 +1,121 @@
+{
+  "backup": "C:\\Users\\Mession\\Desktop\\Rainmeter\\StardewUI\\backups\\pre-refactor-20261004-180009.zip",
+  "source_map": {
+    "tools/desktop/StardewUI.cs": [
+      "src/Helper/Storage/Store.cs",
+      "src/Helper/Platform/Native.cs",
+      "src/Helper/Theme/Art.cs",
+      "src/Helper/Theme/PixelButton.cs",
+      "src/Helper/Theme/ParchmentForm.cs",
+      "src/Helper/Program.cs",
+      "src/Helper/Core/Models.cs"
+    ],
+    "tools/desktop/Features.cs": [
+      "src/Helper/Theme/PixelFont.cs",
+      "src/Helper/Hotbar/SlotMenu.cs"
+    ],
+    "tools/desktop/WoodControls.cs": [
+      "src/Helper/Theme/WoodControls.cs"
+    ],
+    "tools/desktop/Service.cs": [
+      "src/Helper/Services/DesktopService.cs",
+      "src/Helper/Platform/ClockWindow.cs",
+      "src/Helper/Commands/FeatureMain.cs",
+      "tests/source/WeatherConnectivityTests.cs"
+    ],
+    "tools/desktop/AlertState.cs": [
+      "src/Helper/Tasks/AlertState.cs"
+    ],
+    "tools/desktop/CalendarPopup14.cs": [
+      "src/Helper/Theme/DatePicker.cs"
+    ],
+    "tools/desktop/FileIdentityV9.cs": [
+      "src/Helper/Platform/FileIdentity.cs"
+    ],
+    "tools/desktop/HotbarPages11.cs": [
+      "src/Helper/Hotbar/HotbarState.cs"
+    ],
+    "tools/desktop/IconPicker11.cs": [
+      "src/Helper/Hotbar/IconPicker.cs"
+    ],
+    "tools/desktop/JournalV10.cs": [
+      "src/Helper/Tasks/TaskJournal.cs"
+    ],
+    "tools/desktop/MonthCalendar14.cs": [
+      "src/Helper/Calendar/TaskCalendar.cs"
+    ],
+    "tools/desktop/MoonV7.cs": [
+      "src/Helper/Services/Moon.cs"
+    ],
+    "tools/desktop/PomodoroClock.cs": [
+      "src/Helper/Tasks/TaskClock.cs"
+    ],
+    "tools/desktop/Recurrence15.cs": [
+      "src/Helper/Calendar/Recurrence.cs"
+    ],
+    "tools/desktop/ReminderV7.cs": [
+      "src/Helper/Notifications/ReminderToast.cs"
+    ],
+    "tools/desktop/RepeatEditor15.cs": [
+      "src/Helper/Calendar/RepeatEditor.cs"
+    ],
+    "tools/desktop/SlotTrackingV9.cs": [
+      "src/Helper/Hotbar/SlotTracking.cs"
+    ],
+    "tools/desktop/StartMenuV9.cs": [
+      "src/Helper/Hotbar/StartMenuPicker.cs"
+    ],
+    "tools/desktop/TaskEditorV4.cs": [
+      "src/Helper/Tasks/TaskEditor.cs"
+    ],
+    "tools/desktop/TaskUi15.cs": [
+      "src/Helper/Tasks/TaskControls.cs"
+    ],
+    "tools/desktop/Weather.cs": [
+      "src/Helper/Services/Weather.cs"
+    ],
+    "tools/desktop/WeatherDialogV4.cs": [
+      "src/Helper/Services/WeatherSettingsDialog.cs"
+    ],
+    "tools/desktop/WoodScroll15.cs": [
+      "src/Helper/Theme/WoodScroll.cs"
+    ],
+    "tools/desktop/TestMessageLoop15.cs": [
+      "tests/source/TestMessageLoop15.cs"
+    ],
+    "tools/desktop/TestsCalendar14.cs": [
+      "tests/source/TestsCalendar14.cs"
+    ],
+    "tools/desktop/TestsCatalog12.cs": [
+      "tests/source/TestsCatalog12.cs"
+    ],
+    "tools/desktop/TestsHotbar11.cs": [
+      "tests/source/TestsHotbar11.cs"
+    ],
+    "tools/desktop/TestsPomodoroV10.cs": [
+      "tests/source/TestsPomodoroV10.cs"
+    ],
+    "tools/desktop/TestsTasks15.cs": [
+      "tests/source/TestsTasks15.cs"
+    ],
+    "tools/desktop/TestsTasks15Extra.cs": [
+      "tests/source/TestsTasks15Extra.cs"
+    ],
+    "tools/desktop/TestsTrackingV9.cs": [
+      "tests/source/TestsTrackingV9.cs"
+    ],
+    "tools/desktop/TestsV4.cs": [
+      "tests/source/TestsV4.cs"
+    ],
+    "tools/desktop/TestsV7.cs": [
+      "tests/source/TestsV7.cs"
+    ]
+  },
+  "removed_dead_types": [
+    "LegacyTaskClock",
+    "LegacyJournal",
+    "LegacyWoodDate",
+    "WoodCalendar"
+  ],
+  "native_sha256": "6e9cd630abc11238568c399f960cb645288d731b9a414028a7cf9f91ee97079b"
+}

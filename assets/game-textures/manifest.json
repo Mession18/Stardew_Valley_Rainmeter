@@ -1,0 +1,22 @@
+[
+  {
+    "asset": "Maps/springobjects",
+    "file": "Maps-springobjects.png"
+  },
+  {
+    "asset": "TileSheets/Objects_2",
+    "file": "TileSheets-Objects_2.png"
+  },
+  {
+    "asset": "TileSheets/Craftables",
+    "file": "TileSheets-Craftables.png"
+  },
+  {
+    "asset": "TileSheets/tools",
+    "file": "TileSheets-tools.png"
+  },
+  {
+    "asset": "TileSheets/weapons",
+    "file": "TileSheets-weapons.png"
+  }
+]

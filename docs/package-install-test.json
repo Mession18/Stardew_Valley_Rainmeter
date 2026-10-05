@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "package_sha256": "bf45c4d1e9e01c0a4e58f989d657dbe00b63c6fbb525d5d6ce130e169c56fb10",
+  "fresh_profile": true,
+  "unicode_path": true,
+  "no_font_binaries": true,
+  "no_developer_path_dependency": true,
+  "bootstrap_five_modules": true,
+  "merge_upgrade_preserves_data": true,
+  "all_packaged_suites": [
+    {
+      "test": "--selftest-module-scaling",
+      "exit": 0
+    },
+    {
+      "test": "--selftest-compact-panels",
+      "exit": 0
+    },
+    {
+      "test": "--selftest-unified-date",
+      "exit": 0
+    },
+    {
+      "test": "--selftest-desktop-calendar",
+      "exit": 0
+    },
+    {
+      "test": "--selftest-tasks15",
+      "exit": 0
+    },
+    {
+      "test": "--selftest-tasks15-extra",
+      "exit": 0
+    },
+    {
+      "test": "--selftest-calendar14",
+      "exit": 0
+    },
+    {
+      "test": "--selftest-pomodoro",
+      "exit": 0
+    },
+    {
+      "test": "--selftest-v4",
+      "exit": 0
+    },
+    {
+      "test": "--selftest-v7",
+      "exit": 0
+    },
+    {
+      "test": "--selftest-hotbar",
+      "exit": 0
+    },
+    {
+      "test": "--selftest-catalog12",
+      "exit": 0
+    },
+    {
+      "test": "--selftest-tracking",
+      "exit": 0
+    }
+  ],
+  "live_data_unchanged": true,
+  "bootstrap_action_target": "isolated stub; real Rainmeter skins separately tested",
+  "test_directory": "C:\\Users\\Mession\\Desktop\\Rainmeter\\StardewUI\\builds\\包 234945"
+}

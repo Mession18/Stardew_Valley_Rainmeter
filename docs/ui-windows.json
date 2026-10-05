@@ -1,0 +1,74 @@
+[
+  {
+    "hwnd": 4982808,
+    "title": "GDI+ Window (StardewUI.exe)",
+    "kind": "GDI+ Hook Window Class",
+    "visible": false,
+    "rect": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "hwnd": 67272,
+    "title": "C:\\Users\\Mession\\Documents\\Rainmeter\\Skins\\StardewUI\\Vitals\\Vitals.ini",
+    "kind": "RainmeterMeterWindow",
+    "visible": true,
+    "rect": [
+      2375,
+      1109,
+      2561,
+      1529
+    ]
+  },
+  {
+    "hwnd": 263854,
+    "title": "C:\\Users\\Mession\\Documents\\Rainmeter\\Skins\\StardewUI\\Hotbar\\Hotbar.ini",
+    "kind": "RainmeterMeterWindow",
+    "visible": true,
+    "rect": [
+      848,
+      1398,
+      1748,
+      1542
+    ]
+  },
+  {
+    "hwnd": 198306,
+    "title": "C:\\Users\\Mession\\Documents\\Rainmeter\\Skins\\StardewUI\\Clock\\Clock.ini",
+    "kind": "RainmeterMeterWindow",
+    "visible": true,
+    "rect": [
+      2093,
+      36,
+      2525,
+      564
+    ]
+  },
+  {
+    "hwnd": 1114410,
+    "title": "C:\\Users\\Mession\\Documents\\Rainmeter\\Skins\\StardewUI\\Calendar\\Calendar.ini",
+    "kind": "RainmeterMeterWindow",
+    "visible": true,
+    "rect": [
+      1727,
+      479,
+      2525,
+      1130
+    ]
+  },
+  {
+    "hwnd": 3344692,
+    "title": "C:\\Users\\Mession\\Documents\\Rainmeter\\Skins\\StardewUI\\Agenda\\Agenda.ini",
+    "kind": "RainmeterMeterWindow",
+    "visible": true,
+    "rect": [
+      1268,
+      38,
+      2066,
+      383
+    ]
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "at": "2026-10-05T12:36:27.553757",
+  "version": "1.0.1",
+  "state_schema": 6,
+  "deployed": true,
+  "helper_sha256": "44f7c41a5adc9028595fb567d8dc657e3353c035f9a9c6102f1cb7668893a545",
+  "backup": "C:\\Users\\Mession\\Desktop\\Rainmeter\\StardewUI\\backups\\release-1.0.1-20261005-123622",
+  "helper_only": false,
+  "tests": {
+    "at": "2026-10-05T12:34:05.294577",
+    "installed": false,
+    "helper_sha256": "44f7c41a5adc9028595fb567d8dc657e3353c035f9a9c6102f1cb7668893a545",
+    "checks": [
+      {
+        "test": "--selftest-input-repair",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-module-scaling",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-compact-panels",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-unified-date",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-desktop-calendar",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-tasks15",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-tasks15-extra",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-calendar14",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-pomodoro",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-v4",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-v7",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-hotbar",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-catalog12",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-tracking",
+        "exit": 0
+      },
+      {
+        "test": "menu-lifecycle",
+        "exit": 0,
+        "directory": "C:\\Users\\Mession\\Desktop\\Rainmeter\\StardewUI\\tests\\results\\menu-20261005-123424"
+      },
+      {
+        "test": "background-service",
+        "exit": 0
+      }
+    ],
+    "passed": true,
+    "real_data_byte_unchanged": true
+  },
+  "user_data_not_overwritten": true,
+  "service_running": true
+}
