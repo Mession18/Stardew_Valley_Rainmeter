@@ -1,5 +1,5 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.0",
   "state_schema": 6,
   "production_sources": [
     "src/Helper/Calendar/Recurrence.cs",

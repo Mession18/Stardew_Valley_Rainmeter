@@ -11,11 +11,9 @@ for name in ['data','docs']:(T/name).mkdir()
 fixture={'version':6,'tasks':[{'id':'local-test','text':'输入与显示测试','mode':'none','plannedDate':'2026-10-08'}],'series':[],'slots':[None]*12,'extraSlots':[None]*24,'hotbarPage':0}
 (T/'data/desktop.json').write_text(json.dumps(fixture,ensure_ascii=False),encoding='utf-8')
 # Use a uniquely named plugin so the currently running released binary is never replaced.
-installed_plugin=p.SETTINGS.parent/'Plugins/MessionStardewDrop.dll'
-if installed_plugin.exists() and p.sha(installed_plugin)==p.sha(R/'builds/native/MessionStardewDrop.dll'):
- plugin='MessionStardewDrop';dll=installed_plugin
-else:
- plugin='MessionInputProbe'+datetime.now().strftime('%H%M%S');dll=p.SETTINGS.parent/'Plugins'/(plugin+'.dll');shutil.copy2(R/'builds/native/MessionStardewDrop.dll',dll)
+plugin='MessionInputProbe'+datetime.now().strftime('%H%M%S')
+dll=p.SETTINGS.parent/'Plugins'/(plugin+'.dll')
+shutil.copy2(p.BUILD/'Resources/Tools/MessionStardewDrop.dll',dll)
 u=C.windll.user32;u.SetProcessDPIAware();u.FindWindowW.argtypes=[W.LPCWSTR,W.LPCWSTR];u.FindWindowW.restype=W.HWND;u.GetWindowRect.argtypes=[W.HWND,C.POINTER(W.RECT)];u.GetClientRect.argtypes=[W.HWND,C.POINTER(W.RECT)];u.IsWindowVisible.argtypes=[W.HWND];u.GetParent.argtypes=[W.HWND];u.GetParent.restype=W.HWND;u.GetWindow.argtypes=[W.HWND,W.UINT];u.GetWindow.restype=W.HWND
 u.SendMessageTimeoutW.argtypes=[W.HWND,W.UINT,W.WPARAM,W.LPARAM,W.UINT,W.UINT,C.POINTER(C.c_size_t)];u.SendMessageTimeoutW.restype=W.LPARAM
 u.WindowFromPoint.argtypes=[W.POINT];u.WindowFromPoint.restype=W.HWND
@@ -39,7 +37,7 @@ def click(h,x,y):
 def capture(name):
  from PIL import ImageGrab
  ImageGrab.grab(bbox=(50,50,1450,1400)).save(T/(name+'.png'))
-mods=['Calendar','Agenda','Clock','Hotbar','Vitals'];targets={};handles={};live=(R/'data/desktop.json').read_bytes();pt=W.POINT();u.GetCursorPos(C.byref(pt))
+mods=['Calendar','Agenda','Clock','Hotbar','Vitals'];targets={};handles={};live=((R/'data/desktop.json').read_bytes() if (R/'data/desktop.json').exists() else None);pt=W.POINT();u.GetCursorPos(C.byref(pt))
 run(exe,'--module-init');run(exe,'--desktop-init');run(exe,'--desktop-select','2026-10-08')
 try:
  for i,mod in enumerate(mods):
@@ -67,12 +65,12 @@ try:
  def point_inside(h,x,y):
   r=rect(h);return (round(r[0]+x),round(r[1]+y))
  def actual_click(h,x,y):
-  pos=point_inside(h,x,y);u.SetCursorPos(*pos);time.sleep(.04)
+  pos=point_inside(h,x,y);u.SetCursorPos(*pos);time.sleep(.3)
   hit=u.WindowFromPoint(W.POINT(*pos));root=u.GetAncestor(hit,2)
   assert root==h or hit==h,('unexpected input receiver',int(root or 0),int(h),pos,text(root))
   u.mouse_event(2,0,0,0,0);time.sleep(.03);u.mouse_event(4,0,0,0,0);time.sleep(.22)
  def drag(h,start,delta,edge=False):
-  pos=point_inside(h,*start);u.SetCursorPos(*pos);time.sleep(.06)
+  pos=point_inside(h,*start);u.SetCursorPos(*pos);time.sleep(.3)
   assert u.GetAncestor(u.WindowFromPoint(W.POINT(*pos)),2)==h,('drag target occluded',pos)
   u.mouse_event(2,0,0,0,0);time.sleep(.08)
   for i in range(1,7):u.SetCursorPos(round(pos[0]+delta[0]*i/6),round(pos[1]+delta[1]*i/6));time.sleep(.045)
@@ -91,7 +89,7 @@ try:
   assert abs(nw/w-nh/hgt)<.025,('aspect ratio changed',mod)
   assert abs(after[0]-r[0])<=3 and abs(after[1]-r[1])<=3,('opposite corner drift',mod,r,after)
   # Test the left edge as well; keep the opposite right edge pinned.
-  r=rect(h);ww,hh=dimensions(h);drag(h,(3,hh*.55),(-35,0),True);after=rect(h)
+  r=rect(h);ww,hh=dimensions(h);drag(h,(4,hh*.55),(-35,0),True);after=rect(h)
   assert after[0]<r[0]-20 and abs(after[2]-r[2])<=4,('left-edge anchor',mod,r,after)
   results.append({'module':mod,'edge_drag':True,'live_render':True,'aspect_kept':True,'left_anchor':True})
  # Empty hotbar cells move the BAR, populated cells continue to move the ICON.
@@ -183,7 +181,7 @@ try:
  # The space between the 180-wide scope and Filter is intentionally not a meter action.
  assert 180 < 300 < 350,'expected draggable header gap'
  results.append({'default_header_clicks':True,'independent_editor':True,'filter_visible_multiselect':True,'filter_outside_close':True,'scope_menu':True,'header_drag_gap':True})
- p.write_json(T/'PASS.json',{'passed':True,'results':results,'real_cursor_routing':True,'screenshots':True,'live_data_unchanged':live==(R/'data/desktop.json').read_bytes(),'native_sha256':p.sha(R/'builds/native/MessionStardewDrop.dll'),'helper_sha256':p.sha(exe)})
+ p.write_json(T/'PASS.json',{'passed':True,'results':results,'real_cursor_routing':True,'screenshots':True,'live_data_unchanged':live==((R/'data/desktop.json').read_bytes() if (R/'data/desktop.json').exists() else None),'native_sha256':p.sha(R/'builds/native/MessionStardewDrop.dll'),'helper_sha256':p.sha(exe)})
  (R/'docs/latest-input-regression.txt').write_text(str(T),encoding='utf-8')
  print('PASS: edge dragging, hotbar movement, independent parchment editor, filter multi-select/outside close, and scope choice menu.',flush=True)
 
@@ -197,5 +195,5 @@ finally:
    for f in target.iterdir():f.unlink()
    target.rmdir()
  u.mouse_event(4,0,0,0,0);u.SetCursorPos(pt.x,pt.y)
- assert live==(R/'data/desktop.json').read_bytes()
+ assert live==((R/'data/desktop.json').read_bytes() if (R/'data/desktop.json').exists() else None)
  print('PROBE_DIR='+str(T),flush=True)

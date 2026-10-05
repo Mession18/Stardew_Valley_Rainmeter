@@ -59,13 +59,17 @@ static class TestsCatalog12
         if (map != null)
         {
             var result = new SortedDictionary<string, object>(StringComparer.Ordinal);
-            foreach (var pair in map) result[pair.Key] = Ordered(pair.Value);
+            foreach (var pair in map)
+                result[pair.Key] = Ordered(pair.Value);
             return result;
         }
+
         var array = value as System.Collections.IList;
-        if (array != null) return array.Cast<object>().Select(Ordered).ToArray();
+        if (array != null)
+            return array.Cast<object>().Select(Ordered).ToArray();
         return value;
     }
+
     static string Canonical(string text)
     {
         var serializer = new JavaScriptSerializer();

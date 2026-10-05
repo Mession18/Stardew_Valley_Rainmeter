@@ -1,4 +1,4 @@
-# 桌面日历与活动 · 当前源码 1.0.1-inputfix
+# 桌面日历与活动 · 当前源码 1.0.0
 
 ## 两个独立桌面模块
 `StardewUI/Calendar` 显示月历，`StardewUI/Agenda` 显示任务列表；两者是独立 Rainmeter 皮肤，可分别拖动、锁定或卸载。

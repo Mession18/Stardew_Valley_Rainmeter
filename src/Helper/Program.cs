@@ -35,10 +35,12 @@ static class Program
                 };
             if (args[0] == "--package-init")
             {
-                if (args.Length != 2) throw new ArgumentException("缺少Rainmeter路径。");
+                if (args.Length != 2)
+                    throw new ArgumentException("缺少Rainmeter路径。");
                 RuntimeBootstrap.InitializePackage(args[1]);
                 return 0;
             }
+
             if (TestCommands.Run(args))
                 return 0;
             if (args[0] == "--selftest-resolve")
@@ -68,7 +70,8 @@ static class Program
                 return 0;
             }
 
-            if (ModuleSettings.Run(args)) return 0;
+            if (ModuleSettings.Run(args))
+                return 0;
             if (FeatureMain.Run(args))
                 return 0;
             if (args[0] == "--sync")
@@ -82,7 +85,9 @@ static class Program
 
             if (args[0] == "--todo")
             {
-                AlertState.Acknowledge(); DesktopPanels.Show("Agenda"); return 0;
+                AlertState.Acknowledge();
+                DesktopPanels.Show("Agenda");
+                return 0;
             }
 
             int i;

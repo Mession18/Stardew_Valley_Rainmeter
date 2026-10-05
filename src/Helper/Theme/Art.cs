@@ -77,18 +77,24 @@ static class Art
     {
         using (var f = PixelFont.Make(size))
         {
-            if (!UiUnits.LogicalPainting) { TextRenderer.DrawText(g,s,f,r,color,flags|TextFormatFlags.NoPadding|TextFormatFlags.NoPrefix); return; }
+            if (!UiUnits.LogicalPainting)
+            {
+                TextRenderer.DrawText(g, s, f, r, color, flags | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
+                return;
+            }
+
             // TextRenderer's memory HDC uses display font metrics. DrawString keeps
             // the logical canvas font metrics consistent before the whole image is scaled.
-            using(var brush=new SolidBrush(color))
-            using(var format=new StringFormat(StringFormat.GenericTypographic))
+            using (var brush = new SolidBrush(color))
+            using (var format = new StringFormat(StringFormat.GenericTypographic))
             {
-                format.Alignment=(flags&TextFormatFlags.HorizontalCenter)!=0?StringAlignment.Center:(flags&TextFormatFlags.Right)!=0?StringAlignment.Far:StringAlignment.Near;
-                format.LineAlignment=(flags&TextFormatFlags.VerticalCenter)!=0?StringAlignment.Center:StringAlignment.Near;
-                format.Trimming=(flags&TextFormatFlags.EndEllipsis)!=0?StringTrimming.EllipsisCharacter:StringTrimming.None;
-                if((flags&TextFormatFlags.WordBreak)==0)format.FormatFlags|=StringFormatFlags.NoWrap;
-                g.TextRenderingHint=System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
-                g.DrawString(s??"",f,brush,r,format);
+                format.Alignment = (flags & TextFormatFlags.HorizontalCenter) != 0 ? StringAlignment.Center : (flags & TextFormatFlags.Right) != 0 ? StringAlignment.Far : StringAlignment.Near;
+                format.LineAlignment = (flags & TextFormatFlags.VerticalCenter) != 0 ? StringAlignment.Center : StringAlignment.Near;
+                format.Trimming = (flags & TextFormatFlags.EndEllipsis) != 0 ? StringTrimming.EllipsisCharacter : StringTrimming.None;
+                if ((flags & TextFormatFlags.WordBreak) == 0)
+                    format.FormatFlags |= StringFormatFlags.NoWrap;
+                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                g.DrawString(s ?? "", f, brush, r, format);
             }
         }
     }

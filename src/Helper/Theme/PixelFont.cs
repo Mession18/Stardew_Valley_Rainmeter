@@ -41,7 +41,8 @@ static class PixelFont
             // Distribution does not bundle font files. Use an installed face, or
             // Windows' Chinese UI font; pre-rendered clock glyphs are unchanged.
             using (var installed = new InstalledFontCollection())
-                if (installed.Families.Any(f => f.Name == "KN Maiyuan")) Face = "KN Maiyuan";
+                if (installed.Families.Any(f => f.Name == "KN Maiyuan"))
+                    Face = "KN Maiyuan";
         }
     }
 

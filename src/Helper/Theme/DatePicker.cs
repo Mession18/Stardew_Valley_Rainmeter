@@ -338,9 +338,10 @@ class WoodDate : UnitUserControl
             initial = DateTime.Today;
         }
 
-        UiUnits.Apply(calendar,UiUnits.Factor(this));
-        var controlHost=(ToolStripControlHost)popup.Items[0];
-        controlHost.Size=((Control)calendar).Size;popup.Size=((Control)calendar).Size;
+        UiUnits.Apply(calendar, UiUnits.Factor(this));
+        var controlHost = (ToolStripControlHost)popup.Items[0];
+        controlHost.Size = ((Control)calendar).Size;
+        popup.Size = ((Control)calendar).Size;
         calendar.SetDate(initial);
         calendar.SetBasis(lunar);
         Point at = PointToScreen(new Point(0, Height));
@@ -349,7 +350,7 @@ class WoodDate : UnitUserControl
             at.Y = PointToScreen(Point.Empty).Y - popup.Height;
         at.X = Math.Max(area.Left, Math.Min(at.X, area.Right - popup.Width));
         at.Y = Math.Max(area.Top, Math.Min(at.Y, area.Bottom - popup.Height));
-        popup.Show(this, UiUnits.ToPixels(this,PointToClient(at)));
+        popup.Show(this, UiUnits.ToPixels(this, PointToClient(at)));
     }
 
     protected override void OnUnitResize(EventArgs e)

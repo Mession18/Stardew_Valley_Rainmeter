@@ -11,7 +11,8 @@ T=R/'tests/results'/('calendar14-runtime-'+datetime.now().strftime('%Y%m%d-%H%M%
 for name in ('Tools','Images','Fonts','data'):(T/name).mkdir(parents=True,exist_ok=True)
 exe=T/'Tools/StardewUI.exe';shutil.copy2(skin/'@Resources/Tools/StardewUI.exe',exe);(T/'Tools/project.txt').write_text(str(T),encoding='utf-8')
 for name in ('row','panel','close','checked','unchecked'):shutil.copy2(skin/'@Resources/Images'/(name+'.png'),T/'Images'/(name+'.png'))
-shutil.copy2(skin/'@Resources/Fonts/KNMaiyuan-Regular.ttf',T/'Fonts/KNMaiyuan-Regular.ttf')
+if (skin/'@Resources/Fonts/KNMaiyuan-Regular.ttf').exists():
+    shutil.copy2(skin/'@Resources/Fonts/KNMaiyuan-Regular.ttf',T/'Fonts/KNMaiyuan-Regular.ttf')
 (T/'data/desktop.json').write_text(json.dumps(dict(version=5,slots=[None]*12,extraSlots=[None]*24,hotbarPage=0,pomodoro={'completedSinceLongRest':0},tasks=[dict(id='fixture',text='日历联动测试：不改真实待办',mode='none',plannedDate=date.today().isoformat(),alertPending=True)]),ensure_ascii=False),encoding='utf-8')
 def run(*args):return subprocess.run([str(x) for x in args],check=True,timeout=15,creationflags=subprocess.CREATE_NO_WINDOW)
 run(exe,'--sync')
@@ -52,7 +53,7 @@ def message(h,msg,x=0,y=0,keys=0):
  result=C.c_size_t();lp=(int(y)<<16)|(int(x)&65535)
  if not u.SendMessageTimeoutW(h,msg,keys,lp,2,2000,C.byref(result)):raise RuntimeError('Owned test window did not respond')
 def capture(h,file):run('powershell.exe','-NoProfile','-File',R/'tools/capture-window.ps1','-Handle',h,'-Output',T/file)
-real=(R/'data/desktop.json').read_bytes()
+real=((R/'data/desktop.json').read_bytes() if (R/'data/desktop.json').exists() else None)
 try:
  d.bang('!RefreshApp');time.sleep(.4);d.bang('!ActivateConfig',name,'Test.ini');time.sleep(.9);d.bang('!SetWindowPosition','0','0','0%','0%',name)
  h=windows()[0];time.sleep(1.1);capture(h,'clock-alert-below.png')
@@ -69,7 +70,7 @@ try:
  capture(own[0],'calendar-from-date-click.png')
  run(exe,'--calendar');time.sleep(.4);assert len(windows(True))==1,'Repeated calendar invocation made another window'
  message(own[0],0x10);time.sleep(.3)
- assert real==(R/'data/desktop.json').read_bytes(),'Live data changed; do not restore over user changes.'
+ assert real==((R/'data/desktop.json').read_bytes() if (R/'data/desktop.json').exists() else None),'Live data changed; do not restore over user changes.'
  report=dict(date_click=True,singleton=True,quest_attached=True,ping_centered_below=True,live_data_unchanged=True,scale=scale)
  (T/'PASS.json').write_text(json.dumps(report,indent=2),encoding='utf-8');(R/'docs/latest-calendar14-runtime.txt').write_text(str(T),encoding='utf-8')
  print('PASS: Rainmeter date click opens one task calendar; journal tab attached and reminder below; real data unchanged.')

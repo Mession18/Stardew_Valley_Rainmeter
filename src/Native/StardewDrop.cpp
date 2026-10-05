@@ -84,6 +84,16 @@ static void Highlight(Target* t,int slot){
 
 static std::wstring Number(double value){std::wostringstream s;s.imbue(std::locale::classic());s<<std::fixed<<std::setprecision(6)<<value;return s.str();}
 static bool Movable(Target* t){return GetPrivateProfileIntW(t->config.c_str(),L"Draggable",1,t->settings.c_str())!=0;}
+static int ResizeEdge(Target* t,POINT pt){
+ RECT r={};GetClientRect(t->hwnd,&r);if(!PtInRect(&r,pt))return 0;
+ double scale=rf(t->rm,L"Scale",1),logical=rf(t->rm,L"LogicalWidth",600);
+ double dpi=r.right/std::max(1.0,logical*scale);
+ if(dpi<=0)return 0;
+ double x=pt.x/dpi,y=pt.y/dpi,w=r.right/dpi,height=r.bottom/dpi;
+ if(y<8){if(x<8)return 4;if(x>=w-8)return 5;if(y<6)return 3;}
+ if(y>=height-8){if(x<8)return 7;if(x>=w-8)return 8;if(y>=height-6)return 6;}
+ if(x<6)return 1;if(x>=w-6)return 2;return 0;
+}
 static void StartResize(Target* t,int edge){
  if(edge<1||edge>8||t->module.empty()||!IsWindow(t->hwnd))return;
  GetWindowRect(t->hwnd,&t->resizeStart);GetCursorPos(&t->resizeOrigin);
@@ -118,9 +128,15 @@ static LRESULT CALLBACK DropProc(HWND h,UINT msg,WPARAM wp,LPARAM lp,UINT_PTR id
  auto t=reinterpret_cast<Target*>(ref);
  if(msg==WM_APP+217){StartResize(t,(int)wp);return 0;}
  if(t->resizeEdge){
-  if(msg==WM_MOUSEMOVE||msg==WM_LBUTTONUP){POINT at={GET_X_LPARAM(lp),GET_Y_LPARAM(lp)};ClientToScreen(h,&at);ResizeTo(t,at);if(msg==WM_LBUTTONUP)FinishResize(t,true);return 0;}
+  if(msg==WM_MOUSEMOVE||msg==WM_LBUTTONUP){POINT at={};GetCursorPos(&at);ResizeTo(t,at);if(msg==WM_LBUTTONUP)FinishResize(t,true);return 0;}
   if(msg==WM_CAPTURECHANGED){FinishResize(t,true);return 0;}
   if(msg==WM_KEYDOWN&&wp==VK_ESCAPE){FinishResize(t,false);return 0;}
+ }
+ if(!t->module.empty()&&(msg==WM_NCHITTEST||msg==WM_LBUTTONDOWN)){
+  POINT pt={GET_X_LPARAM(lp),GET_Y_LPARAM(lp)};
+  if(msg==WM_NCHITTEST)ScreenToClient(h,&pt);
+  int edge=ResizeEdge(t,pt);
+  if(edge){if(msg==WM_LBUTTONDOWN)StartResize(t,edge);return msg==WM_NCHITTEST?HTCLIENT:0;}
  }
  if(!t->enableDrop){if(msg==WM_NCDESTROY){RemoveWindowSubclass(h,DropProc,id);t->registered=false;t->hwnd=nullptr;}return DefSubclassProc(h,msg,wp,lp);}
  // Rainmeter returns HTCAPTION for draggable areas before WM_LBUTTONDOWN.

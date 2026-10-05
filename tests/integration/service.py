@@ -9,7 +9,8 @@ T=R/'tests/results'/('tasks15-service-'+datetime.now().strftime('%Y%m%d-%H%M%S')
 for name in ('Tools','data','Images','Fonts'):(T/name).mkdir(parents=True,exist_ok=True)
 exe=T/'Tools/StardewUI.exe';shutil.copy2(S/'Tools/StardewUI.exe',exe);(T/'Tools/project.txt').write_text(str(T),encoding='utf-8')
 for name in ('panel','row','close'):shutil.copy2(S/'Images'/(name+'.png'),T/'Images'/(name+'.png'))
-shutil.copy2(S/'Fonts/KNMaiyuan-Regular.ttf',T/'Fonts/KNMaiyuan-Regular.ttf')
+if (S/'Fonts/KNMaiyuan-Regular.ttf').exists():
+    shutil.copy2(S/'Fonts/KNMaiyuan-Regular.ttf',T/'Fonts/KNMaiyuan-Regular.ttf')
 file=T/'data/desktop.json'
 def load():
  for n in range(30):

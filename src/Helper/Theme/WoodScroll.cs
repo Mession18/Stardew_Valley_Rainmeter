@@ -82,7 +82,8 @@ class WoodScroll15 : UnitPanel, IMessageFilter
 
     void Relayout()
     {
-        if (UiUnits.Applying) return;
+        if (UiUnits.Applying)
+            return;
         if (Body == null || viewport == null || bar == null)
             return;
         viewport.Bounds = new Rectangle(0, 0, ContentWidth, ClientSize.Height);

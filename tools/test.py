@@ -25,8 +25,11 @@ def main():
     if not exe.is_file():
         raise RuntimeError('Run Build.cmd first.')
     report = {'at': datetime.now().isoformat(), 'installed': args.installed, 'helper_sha256': p.sha(exe), 'checks': [], 'passed': False}
+    if not args.installed:
+        report['build_info_sha256'] = p.sha(p.BUILD / 'build-info.json')
     destination = (p.ROOT / 'docs' if args.installed else p.BUILD) / 'test-report.json'
-    before = (p.ROOT / 'data/desktop.json').read_bytes()
+    state = p.ROOT / 'data/desktop.json'
+    before = state.read_bytes() if state.exists() else None
     try:
         for name in SUITES[:2] if args.quick else SUITES:
             result = subprocess.run([str(exe), name], timeout=60, creationflags=p.NO_WINDOW)
@@ -46,10 +49,14 @@ def main():
             p.run(service_args, timeout=60)
             report['checks'].append({'test': 'background-service', 'exit': 0})
         if args.desktop:
-            for script in ['hotbar.py', 'input_regression.py']:
-                p.run([sys.executable, p.ROOT / 'tests/integration' / script] + (['--installed'] if args.installed and script in ('desktop_calendar.py','module_scaling.py') else []), timeout=90)
+            for script in ['hotbar.py', 'module_scaling.py', 'input_regression.py']:
+                result = subprocess.run([sys.executable, p.ROOT / 'tests/integration' / script] + (['--installed'] if args.installed and script == 'module_scaling.py' else []), timeout=90, creationflags=p.NO_WINDOW, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                print(result.stdout.decode('utf-8', errors='replace'), flush=True)
+                result.check_returncode()
                 report['checks'].append({'test': script, 'exit': 0})
-        report['real_data_byte_unchanged'] = before == (p.ROOT / 'data/desktop.json').read_bytes()
+        report['real_data_byte_unchanged'] = before == (state.read_bytes() if state.exists() else None)
+        if not report['real_data_byte_unchanged']:
+            raise RuntimeError('Live task data changed during tests; inspect without restoring an old snapshot.')
         report['passed'] = True
     finally:
         p.write_json(destination, report)

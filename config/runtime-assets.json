@@ -3,8 +3,6 @@
   "resources": [
     "Clock.lua",
     "DesktopCalendar.lua",
-    "Fonts/KNMaiyuan-Regular.ttf",
-    "Fonts/OFL.txt",
     "Hotbar.lua",
     "IconLibrary/catalog.json",
     "IconLibrary/craftable-0.png",

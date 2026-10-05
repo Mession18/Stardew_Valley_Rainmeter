@@ -13,7 +13,7 @@
 - 24小时星露谷风格表盘
 - 天气显示
 - 月相显示
-- 开机计时
+- 当前登录会话计时
 - 任务提醒入口
 
 ### Calendar 日历模块
@@ -134,7 +134,7 @@ Load included skins
 用户数据默认保存在：
 
 ```
-@Resources/UserData
+@Resources/UserData/data
 ```
 
 主要文件：
@@ -142,8 +142,8 @@ Load included skins
 ```
 desktop.json
 custom-icons
-module-scales
-window-settings
+module-scales.inc
+dialog-modules.json
 ```
 
 任务数据不会上传 GitHub。
@@ -158,7 +158,6 @@ src
  ├─ Native
  └─ StardewUI
 
-assets
 config
 tests
 tools
@@ -170,7 +169,8 @@ docs
 ```
 Build.cmd
 Test.cmd
-Deploy.cmd
+py -3 tools/native.py
+py -3 tools/package.py
 ```
 
 ## 开发记录
@@ -178,7 +178,7 @@ Deploy.cmd
 详细开发记录：
 
 ```
-docs/DEVELOPMENT_ARCHIVE.md
+docs/DEVELOPMENT.md
 ```
 
 包含：

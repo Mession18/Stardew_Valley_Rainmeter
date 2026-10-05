@@ -11,7 +11,8 @@ for name in ('data','Tools','Images','Fonts'):(T/name).mkdir(parents=True,exist_
 exe=T/'Tools/StardewUI.exe';shutil.copy2(skin/'@Resources/Tools/StardewUI.exe',exe);(T/'Tools/project.txt').write_text(str(T),encoding='utf-8')
 shutil.copytree(skin/'@Resources/IconLibrary',T/'IconLibrary')
 for name in ('panel','row','close'):shutil.copy2(skin/'@Resources/Images'/(name+'.png'),T/'Images'/(name+'.png'))
-shutil.copy2(skin/'@Resources/Fonts/KNMaiyuan-Regular.ttf',T/'Fonts/KNMaiyuan-Regular.ttf')
+if (skin/'@Resources/Fonts/KNMaiyuan-Regular.ttf').exists():
+    shutil.copy2(skin/'@Resources/Fonts/KNMaiyuan-Regular.ttf',T/'Fonts/KNMaiyuan-Regular.ttf')
 slots=[None]*12;extra=[None]*24
 for n,index in enumerate((0,12,24)):
  file=T/('fixture-'+str(n)+'.txt');file.write_text('never executed',encoding='utf-8')
@@ -50,7 +51,7 @@ def capture(h,name):run('powershell.exe','-NoProfile','-File',R/'tools/capture-w
 def message(h,code,x,y,keys=0):
  result=C.c_size_t();lp=(int(y)<<16)|(int(x)&65535)
  if not u.SendMessageTimeoutW(h,code,keys,lp,2,2000,C.byref(result)):raise RuntimeError('Test window failed to process mouse message')
-real_before=(R/'data/desktop.json').read_bytes()
+real_before=((R/'data/desktop.json').read_bytes() if (R/'data/desktop.json').exists() else None)
 try:
  d.bang('!RefreshApp');time.sleep(.5);d.bang('!ActivateConfig',name,'Test.ini');time.sleep(.8);d.bang('!SetWindowPosition','0','0','0%','0%',name)
  h=handles()[0]
@@ -95,7 +96,7 @@ try:
  message(h,0x200,-8*scale,60*scale,1);message(h,0x202,-8*scale,60*scale)
  assert read()['extraSlots'][12]['entryId']=='fixture-2'
  time.sleep(.4);capture(h,'wheel-third-row.png')
- assert real_before==(R/'data/desktop.json').read_bytes(),'Live data changed during test; do not restore over it.'
+ assert real_before==((R/'data/desktop.json').read_bytes() if (R/'data/desktop.json').exists() else None),'Live data changed during test; do not restore over it.'
  report={'actual_rainmeter_rows':3,'native_hover_wheel':'passed','wheel_wraparound':'passed','wheel_drag_guard':'passed','outside_hover_ignored':'passed','native_drag_on_row2':'passed','page3_button':'passed','user_data_unchanged':True,'scale':scale}
  (T/'PASS.json').write_text(json.dumps(report,indent=2),encoding='utf-8');(R/'docs/latest-hotbar12-runtime.txt').write_text(str(T),encoding='utf-8')
  print('PASS: Rainmeter hover wheel, wrapping, outside/drag guards, page tabs and native icon drag; original data untouched.')

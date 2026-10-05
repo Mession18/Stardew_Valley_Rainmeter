@@ -12,9 +12,17 @@ static class DesktopCalendarTests
 {
     static string folder;
     static int checks;
-    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
-    [System.Runtime.InteropServices.DllImport("user32.dll", CharSet=System.Runtime.InteropServices.CharSet.Unicode)] static extern int GetWindowText(IntPtr h, System.Text.StringBuilder b, int length);
-    static string FocusTarget() { var h=GetForegroundWindow();var title=new System.Text.StringBuilder(200);GetWindowText(h,title,200);return h+" / "+title; }
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    static extern IntPtr GetForegroundWindow();
+    [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+    static extern int GetWindowText(IntPtr h, System.Text.StringBuilder b, int length);
+    static string FocusTarget()
+    {
+        var h = GetForegroundWindow();
+        var title = new System.Text.StringBuilder(200);
+        GetWindowText(h, title, 200);
+        return h + " / " + title;
+    }
 
     static void Check(bool ok, string message)
     {
@@ -261,33 +269,46 @@ static class DesktopCalendarTests
 
     static void WidgetMenus()
     {
-        using (var host = new DesktopMenuHost(null, null, true))
+        using (var filter = new TaskFilterButton15(JournalFilter15.Load()))
         {
-            host.Show();
+            filter.OpenAt(Cursor.Position);
             Application.DoEvents();
-            var filter = (TaskFilterButton15)typeof(DesktopMenuHost).GetField("filter", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(host);
-            Check(filter.Popup != null && filter.Popup.Visible, "desktop list opens the existing small multi-select dropdown");
+            Check(filter.Popup != null && filter.Popup.Visible, "desktop filter opens the native dropdown without a hidden host");
             filter.Popup.Close(ToolStripDropDownCloseReason.AppClicked);
             Application.DoEvents();
-            Check(!host.Visible, "outside-dismiss closes the invisible menu host too");
+            Check(!filter.Popup.Visible, "outside-dismiss closes the dropdown");
         }
 
-        using (var host = new DesktopMenuHost(null, null, false))
+        using (var host = new DesktopMenuHost(null, null))
         {
             host.Show();
             var settle = System.Diagnostics.Stopwatch.StartNew();
-            while (settle.ElapsedMilliseconds < 250) { Application.DoEvents(); System.Threading.Thread.Sleep(10); }
+            while (settle.ElapsedMilliseconds < 250)
+            {
+                Application.DoEvents();
+                System.Threading.Thread.Sleep(10);
+            }
+
             Check(host.Visible && host.Controls.OfType<PixelButton>().Count() >= 5, "explicit-click context menu stays open after activation settles");
             bool before = DesktopCalendar.Load().allTasks;
             host.Controls.OfType<PixelButton>().Single(b => b.Text.Contains("列表")).PerformClick();
             Application.DoEvents();
             Check(!host.Visible && DesktopCalendar.Load().allTasks != before, "menu selection changes setting once and closes");
         }
-        using (var host = new DesktopMenuHost(null, null, false))
-        using (var outside = new Form { Text = "StardewUI isolated outside click" })
+
+        using (var host = new DesktopMenuHost(null, null))
+        using (var outside = new Form
         {
-            host.Show(); Application.DoEvents();
-            outside.Show(); outside.Activate(); Application.DoEvents();
+            Text = "StardewUI isolated outside click"
+        }
+
+        )
+        {
+            host.Show();
+            Application.DoEvents();
+            outside.Show();
+            outside.Activate();
+            Application.DoEvents();
             Check(!host.Visible, "context menu dismisses when another window receives focus");
             outside.Close();
         }

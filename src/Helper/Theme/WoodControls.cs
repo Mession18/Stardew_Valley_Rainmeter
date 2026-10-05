@@ -271,7 +271,7 @@ class WoodChoice : UnitControl
             item.Checked = i == selected;
         }
 
-        popup.Show(this, UiUnits.ToPixels(this,new Point(0, Height)));
+        popup.Show(this, UiUnits.ToPixels(this, new Point(0, Height)));
     }
 
     protected override void Dispose(bool disposing)

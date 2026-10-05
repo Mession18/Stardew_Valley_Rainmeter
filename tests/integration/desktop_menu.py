@@ -12,7 +12,8 @@ for name in ('Resources/Tools','Resources/Images','Resources/Fonts','data'):(T/n
 exe=T/'Resources/Tools/StardewUI.exe';shutil.copy2(source/'Tools/StardewUI.exe',exe)
 (exe.parent/'project.txt').write_text(str(T),encoding='utf-8')
 for name in ('panel','row','close','checked','unchecked'):shutil.copy2(source/f'Images/{name}.png',T/f'Resources/Images/{name}.png')
-shutil.copy2(source/'Fonts/KNMaiyuan-Regular.ttf',T/'Resources/Fonts/KNMaiyuan-Regular.ttf')
+if (source/'Fonts/KNMaiyuan-Regular.ttf').exists():
+    shutil.copy2(source/'Fonts/KNMaiyuan-Regular.ttf',T/'Resources/Fonts/KNMaiyuan-Regular.ttf')
 u=C.windll.user32;u.SetProcessDPIAware();u.GetWindowThreadProcessId.argtypes=[W.HWND,C.POINTER(W.DWORD)];u.PostMessageW.argtypes=[W.HWND,W.UINT,W.WPARAM,W.LPARAM]
 Callback=C.WINFUNCTYPE(W.BOOL,W.HWND,W.LPARAM)
 def windows(pid, parent=None):

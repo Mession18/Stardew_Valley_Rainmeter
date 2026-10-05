@@ -64,13 +64,20 @@ static class TestCommands
 
         // UI windows now persist their own preferences. Even formerly read-only
         // screenshot suites must not read or write a real user's window settings.
-        string original=Store.Data;
-        string fixture=System.IO.Path.Combine(Store.Root,"tests","results","command-"+DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"));
+        string original = Store.Data;
+        string fixture = System.IO.Path.Combine(Store.Root, "tests", "results", "command-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"));
         System.IO.Directory.CreateDirectory(fixture);
-        System.IO.Directory.CreateDirectory(System.IO.Path.Combine(fixture,"icons"));
-        Store.Data=fixture;
-        try { TestMessageLoop15.Run(check); }
-        finally { Store.Data=original; }
+        System.IO.Directory.CreateDirectory(System.IO.Path.Combine(fixture, "icons"));
+        Store.Data = fixture;
+        try
+        {
+            TestMessageLoop15.Run(check);
+        }
+        finally
+        {
+            Store.Data = original;
+        }
+
         return true;
     }
 }

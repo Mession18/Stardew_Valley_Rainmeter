@@ -89,7 +89,6 @@ static partial class CalendarDrawing
                         g.DrawRectangle(p, r.X + 5, r.Y + 5, r.Width - 11, r.Height - 11);
                 Text(g, day.Day.ToString(), new Rectangle(r.X + 7, r.Y + 2, 38, 27), 27, day.Month == month.Month ? Art.Ink : Color.FromArgb(153, 116, 76));
                 Text(g, info.primary, new Rectangle(r.X + 6, r.Y + 29, 40, 18), info.special ? 12 : 13, info.special ? EventAppearance.ColorOf(info.color) : Color.FromArgb(112, 77, 47), TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
-
                 var events = entries.Where(t => t.eventKind == "birthday" || t.eventKind == "event" || t.eventKind == "anniversary").Take(2).ToArray();
                 if (events.Length > 0)
                 {
@@ -97,10 +96,14 @@ static partial class CalendarDrawing
                     {
                         string text = (t.text ?? "").Replace('\n', ' ').Replace('\r', ' ').Trim();
                         string kind = EventAppearance.KindLabel(t);
-                        if (text.Length == 0) return kind;
-                        if (kind == "生日" && !text.Contains("生日")) return text + "生日";
-                        if (kind == "纪念日" && !text.Contains("纪念")) return text + "纪念";
-                        if (kind == "活动" && !text.Contains("活动")) return text + "活动";
+                        if (text.Length == 0)
+                            return kind;
+                        if (kind == "生日" && !text.Contains("生日"))
+                            return text + "生日";
+                        if (kind == "纪念日" && !text.Contains("纪念"))
+                            return text + "纪念";
+                        if (kind == "活动" && !text.Contains("活动"))
+                            return text + "活动";
                         return text;
                     }).ToArray();
                     Text(g, String.Join("\n", labels), new Rectangle(r.X + 47, r.Y + 4, r.Width - 52, 43), 11, Art.Ink, TextFormatFlags.Left | TextFormatFlags.WordBreak | TextFormatFlags.EndEllipsis);
@@ -148,5 +151,4 @@ static partial class CalendarDrawing
 
         return image;
     }
-
 }

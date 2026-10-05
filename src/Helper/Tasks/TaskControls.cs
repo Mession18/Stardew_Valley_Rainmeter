@@ -165,13 +165,12 @@ class TaskFilterButton15 : UnitControl
         }
 
         EnsurePopup();
-
         var area = Screen.FromControl(this).WorkingArea;
         var point = PointToScreen(new Point(Width - popup.Width, Height));
         point.X = Math.Max(area.Left, Math.Min(area.Right - popup.Width, point.X));
         if (point.Y + popup.Height > area.Bottom)
             point.Y = Math.Max(area.Top, PointToScreen(Point.Empty).Y - popup.Height);
-        popup.Show(this, UiUnits.ToPixels(this,PointToClient(point)));
+        popup.Show(this, UiUnits.ToPixels(this, PointToClient(point)));
     }
 
     void EnsurePopup()
@@ -248,27 +247,39 @@ class TaskFilterButton15 : UnitControl
                 Margin = Padding.Empty
             };
             popup.Items.Add(host);
-            outsideDismiss=new PopupOutsideDismiss(popup);
+            outsideDismiss = new PopupOutsideDismiss(popup);
         }
-
     }
+
     public void OpenAt(Point position)
     {
         EnsurePopup();
-        var area=Screen.FromPoint(position).WorkingArea;
-        position.X=Math.Max(area.Left,Math.Min(position.X,area.Right-popup.Width));
-        position.Y=Math.Max(area.Top,Math.Min(position.Y,area.Bottom-popup.Height));
+        var area = Screen.FromPoint(position).WorkingArea;
+        position.X = Math.Max(area.Left, Math.Min(position.X, area.Right - popup.Width));
+        position.Y = Math.Max(area.Top, Math.Min(position.Y, area.Bottom - popup.Height));
         popup.Show(position);
     }
+
     public static void ShowDesktop()
     {
-        using(var button=new TaskFilterButton15(JournalFilter15.Load()))
-        using(var context=new ApplicationContext())
-        using(var timer=new System.Windows.Forms.Timer{Interval=1})
+        using (var button = new TaskFilterButton15(JournalFilter15.Load()))
+        using (var context = new ApplicationContext())
+        using (var timer = new System.Windows.Forms.Timer
         {
-            button.Changed+=(s,e)=>DesktopCalendar.Publish(true);
-            timer.Tick+=(s,e)=>{timer.Stop();button.OpenAt(Cursor.Position);button.Popup.Closed+=(a,b)=>context.ExitThread();};
-            timer.Start();Application.Run(context);
+            Interval = 1
+        }
+
+        )
+        {
+            button.Changed += (s, e) => DesktopCalendar.Publish(true);
+            timer.Tick += (s, e) =>
+            {
+                timer.Stop();
+                button.OpenAt(Cursor.Position);
+                button.Popup.Closed += (a, b) => context.ExitThread();
+            };
+            timer.Start();
+            Application.Run(context);
         }
     }
 
@@ -278,7 +289,12 @@ class TaskFilterButton15 : UnitControl
         {
             if (popup.Visible)
                 popup.Close();
-            if(outsideDismiss!=null){outsideDismiss.Dispose();outsideDismiss=null;}
+            if (outsideDismiss != null)
+            {
+                outsideDismiss.Dispose();
+                outsideDismiss = null;
+            }
+
             popup.Dispose();
             popup = null;
         }

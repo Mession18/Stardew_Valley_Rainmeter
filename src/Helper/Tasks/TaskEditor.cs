@@ -302,7 +302,8 @@ partial class TaskEditor : ParchmentForm
         scroll.SetHeight(error.Bottom + 8);
         help.Text = pomo ? "每段专注 / 休息仍会提醒；做满计划才自动完成。0轮不限需手动结束。新时长从下一阶段生效。" : mode.SelectedIndex == 0 ? "普通待办手动勾选。循环中的每一天独立完成，已完成默认隐藏，可在筛选中显示。" : "保存后生效；倒计时仍需在日志点击开始。关闭自动完成可仅提醒。";
         error.Text = "";
-        if (Embedded) LayoutCompact();
+        if (Embedded)
+            LayoutCompact();
     }
 
     void Save()
@@ -369,8 +370,16 @@ partial class TaskEditor : ParchmentForm
                 TaskClock.Reset(Value);
             if (m == "deadline")
                 Value.endUtc = end;
-            if (Embedded) { if (InlineSave != null) InlineSave(Value, TimingChanged); }
-            else { DialogResult = DialogResult.OK; Close(); }
+            if (Embedded)
+            {
+                if (InlineSave != null)
+                    InlineSave(Value, TimingChanged);
+            }
+            else
+            {
+                DialogResult = DialogResult.OK;
+                Close();
+            }
         }
         catch (Exception ex)
         {

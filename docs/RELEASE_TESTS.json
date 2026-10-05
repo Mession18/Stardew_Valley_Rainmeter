@@ -1,0 +1,151 @@
+{
+  "version": "1.0.0",
+  "candidate_suites": [
+    {
+      "name": "--selftest-input-repair",
+      "exit": 0
+    },
+    {
+      "name": "--selftest-module-scaling",
+      "exit": 0
+    },
+    {
+      "name": "--selftest-compact-panels",
+      "exit": 0
+    },
+    {
+      "name": "--selftest-unified-date",
+      "exit": 0
+    },
+    {
+      "name": "--selftest-desktop-calendar",
+      "exit": 0
+    },
+    {
+      "name": "--selftest-tasks15",
+      "exit": 0
+    },
+    {
+      "name": "--selftest-tasks15-extra",
+      "exit": 0
+    },
+    {
+      "name": "--selftest-calendar14",
+      "exit": 0
+    },
+    {
+      "name": "--selftest-pomodoro",
+      "exit": 0
+    },
+    {
+      "name": "--selftest-v4",
+      "exit": 0
+    },
+    {
+      "name": "--selftest-v7",
+      "exit": 0
+    },
+    {
+      "name": "--selftest-hotbar",
+      "exit": 0
+    },
+    {
+      "name": "--selftest-catalog12",
+      "exit": 0
+    },
+    {
+      "name": "--selftest-tracking",
+      "exit": 0
+    },
+    {
+      "name": "menu-lifecycle",
+      "exit": 0
+    },
+    {
+      "name": "background-service",
+      "exit": 0
+    },
+    {
+      "name": "hotbar.py",
+      "exit": 0
+    },
+    {
+      "name": "module_scaling.py",
+      "exit": 0
+    },
+    {
+      "name": "input_regression.py",
+      "exit": 0
+    }
+  ],
+  "package": {
+    "passed": true,
+    "package_sha256": "f277e43f5c9e0ed94266d6ce99af5db5d019e70e62dac0f8980c1d3ee7aadf8d",
+    "fresh_profile": true,
+    "unicode_path": true,
+    "no_font_binaries": true,
+    "no_developer_path_dependency": true,
+    "bootstrap_five_modules": true,
+    "merge_upgrade_preserves_data": true,
+    "all_packaged_suites": [
+      {
+        "test": "--selftest-input-repair",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-module-scaling",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-compact-panels",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-unified-date",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-desktop-calendar",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-tasks15",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-tasks15-extra",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-calendar14",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-pomodoro",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-v4",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-v7",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-hotbar",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-catalog12",
+        "exit": 0
+      },
+      {
+        "test": "--selftest-tracking",
+        "exit": 0
+      }
+    ],
+    "live_data_unchanged": true,
+    "bootstrap_action_target": "isolated stub; real Rainmeter skins separately tested"
+  }
+}

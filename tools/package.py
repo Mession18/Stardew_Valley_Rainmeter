@@ -6,7 +6,7 @@ import project as p
 VERSION=p.CONFIG['version']
 FONT_SUFFIXES={'.ttf','.otf','.woff','.woff2','.ttc','.fnt'}
 PORTABLE_INC='[Variables]\r\nProjectRoot=#@#UserData\\\r\nDataPath=#@#UserData\\data\\\r\nClockPixel=4\r\n'
-SETUP='''[Rainmeter]
+SETUP=f'''[Rainmeter]
 Update=-1
 SkinWidth=1
 SkinHeight=1
@@ -17,7 +17,7 @@ OnRefreshAction=["#@#Tools\\StardewUI.exe" "--package-init" "#PROGRAMPATH#Rainme
 [Metadata]
 Name=StardewUI / Setup
 Author=Mession18
-Version=1.0.1
+Version={VERSION}
 Information=Initialize this skin's local data, then load the five desktop modules.
 
 [Pixel]
@@ -26,7 +26,7 @@ W=1
 H=1
 SolidColor=0,0,0,1
 '''
-NOTES='''Stardew Valley Rainmeter 1.0.1 (64-bit)
+NOTES=f'''Stardew Valley Rainmeter {VERSION} (64-bit)
 
 Install Rainmeter 4.5 or later (64-bit), then double-click the .rmskin and click Install.
 Keep "Load included skins" enabled. Setup initializes local data and loads Clock,
@@ -37,7 +37,7 @@ All five modules are movable by default. Use the native Rainmeter context menu o
 outer borders to lock/unlock movement and select proportional scale (50%-250%).
 Calendar defaults to 150% of the compact calendar; other modules default to 100%.
 Click Clock date / quest marker to toggle Calendar / Agenda. Tasks are edited
-inside Agenda. Save or return from an embedded draft before changing Agenda scale.
+in an independent parchment window with proportional scale controls.
 Project-owned standalone dialogs have scale/lock controls on their titlebar menu.
 System file/folder pickers remain native. Calendar and Agenda move independently.
 Date picker: solar/lunar selection is inside the popup. Holiday names are not an
@@ -60,6 +60,8 @@ def main():
     info=json.loads((p.BUILD/'build-info.json').read_text(encoding='utf-8'))
     assert p.CONFIG['version']==VERSION and report.get('passed') and len(report['checks'])>=15
     assert report['helper_sha256']==p.sha(candidate)==info['helper_sha256']
+    assert report['build_info_sha256']==p.sha(p.BUILD/'build-info.json'),'Build changed since tests'
+    assert p.sha(p.BUILD/'Resources/Tools/MessionStardewDrop.dll')==info['native_sha256']
     assert all(p.sha(p.ROOT/name)==sha for name,sha in info['sources'].items()),'Source changed since tested build'
     dist=p.ROOT/'dist';dist.mkdir(exist_ok=True)
     package=dist/('Stardew_Valley_Rainmeter-'+VERSION+'.rmskin')

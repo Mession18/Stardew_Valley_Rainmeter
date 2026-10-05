@@ -100,7 +100,7 @@ def press(h):
 def settext(h,value):
  string=C.create_unicode_buffer(value);result=C.c_size_t()
  if not u.SendMessageTimeoutW(h,0x0C,0,C.cast(string,C.c_void_p).value,2,2500,C.byref(result)):raise RuntimeError('Test textbox write timed out')
-live=(p.ROOT/'data/desktop.json').read_bytes()
+live=((p.ROOT/'data/desktop.json').read_bytes() if (p.ROOT/'data/desktop.json').exists() else None)
 try:
  p.bang('!RefreshApp');time.sleep(.5)
  for kind,name in names.items():p.bang('!ActivateConfig','StardewUI\\'+name,'Test.ini')
@@ -144,7 +144,7 @@ try:
  # Row completion and month navigation stay functional with the new hit rectangles.
  time.sleep(.7);click(agenda,57*agendaScale,125*agendaScale);wait(lambda:state()['tasks'][0].get('done'),'new checkbox hit rectangle failed')
  click(calendar,703*calScale,44*calScale);wait(lambda:state('desktop-calendar.json')['month']=='2026-11-01','next month failed')
- assert live==(p.ROOT/'data/desktop.json').read_bytes(),'real data changed during isolated verification'
+ assert live==((p.ROOT/'data/desktop.json').read_bytes() if (p.ROOT/'data/desktop.json').exists() else None),'real data changed during isolated verification'
  report={'passed':True,'helper_sha256':p.sha(exe),'calendar_half_width_height':True,'agenda_clock_width':True,'independent_toggles':True,'editor_is_child':True,'no_task_edit_popup':True,'draft_preserved_while_hidden':True,'save_cancel_and_date':True,'checkbox_hit_test':True,'month_navigation':True,'real_data_unchanged':True,'dpi_factor':scale}
  p.write_json(T/'PASS.json',report);(p.ROOT/'docs/latest-desktop-calendar-runtime.txt').write_text(str(T),encoding='utf-8')
  print('PASS: compact dimensions, independent clock toggles, real child editor, hidden draft, save/cancel, calendar date and checkbox.',flush=True)

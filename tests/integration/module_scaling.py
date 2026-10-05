@@ -71,7 +71,7 @@ def state():
   except PermissionError:time.sleep(.03)
  raise RuntimeError('Test state locked')
 def capture(module,file):run('powershell.exe','-NoProfile','-File',p.ROOT/'tools/capture-window.ps1','-Handle',windows()[module],'-Output',T/file)
-live=(p.ROOT/'data/desktop.json').read_bytes();checks=[]
+live=((p.ROOT/'data/desktop.json').read_bytes() if (p.ROOT/'data/desktop.json').exists() else None);checks=[]
 try:
  p.bang('!RefreshApp');time.sleep(.4)
  for m,name in names.items():p.bang('!ActivateConfig','StardewUI\\'+name,'Test.ini')
@@ -105,7 +105,7 @@ try:
  message(h,0x202,84*scale,60*scale);wait(lambda:state()['slots'][0] is None and state()['slots'][1] is not None,'scaled native slot swap')
  pt=W.POINT(round(100*scale),round(60*scale));u.ClientToScreen(h,C.byref(pt));message(h,0x20A,pt.x,pt.y,(-120&65535)<<16)
  wait(lambda:state()['hotbarPage']==1,'scaled hover wheel switch')
- assert live==(p.ROOT/'data/desktop.json').read_bytes(),'live task data changed'
+ assert live==((p.ROOT/'data/desktop.json').read_bytes() if (p.ROOT/'data/desktop.json').exists() else None),'live task data changed'
  result={'passed':True,'helper_sha256':p.sha(exe),'checks':checks,'calendar_default150':True,'default_movable':True,'rainmeter_lock_preserved':True,'hotbar_native_drag200':True,'hotbar_wheel200':True,'real_data_unchanged':True,'dpi':dpi}
  p.write_json(T/'PASS.json',result);(p.ROOT/'docs/latest-module-scaling-runtime.txt').write_text(str(T),encoding='utf-8')
  print('PASS: five real Rainmeter modules scale proportionally, default movement/user locks, calendar 150%, native hotbar input at 200%.',flush=True)

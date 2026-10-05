@@ -223,7 +223,8 @@ partial class RepeatEditor15 : UnitPanel
         note.Top = y;
         note.Text = locked ? "仅编辑本次：系列规则保持不变。" : Lunar ? "阴历日期在上方日期选择器中设置；月 / 年循环按该阴历日期，闰月处理按此处选项。" : Repeating ? "历法跟随日期选择器。重复日期不会自动开始番茄钟或倒计时。" : "不重复：只安排这一次；阳历 / 阴历在日期选择器中切换。";
         Height = note.Bottom + 4;
-        if (compact) ArrangeCompact();
+        if (compact)
+            ArrangeCompact();
         if (LayoutChanged != null)
             LayoutChanged(this, EventArgs.Empty);
     }

@@ -18,7 +18,7 @@ with zipfile.ZipFile(package) as z:
 resources=T/'Skins/StardewUI/@Resources';exe=resources/'Tools/StardewUI.exe'
 assert not list(T.rglob('*.ttf')) and not list(T.rglob('*.otf'))
 assert not list(T.rglob('desktop.json'))
-live=(p.ROOT/'data/desktop.json').read_bytes()
+live=((p.ROOT/'data/desktop.json').read_bytes() if (p.ROOT/'data/desktop.json').exists() else None)
 # The stub records the arguments that bootstrap would send to the actual Rainmeter.
 # It is only built in this fixture and is never part of the distribution.
 stub=T/'RainmeterStub.cs';stub.write_text('''using System;using System.IO;class Stub{static int Main(string[] a){File.AppendAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"bootstrap-actions.txt"),String.Join("|",a)+"\\n");return 0;}}''',encoding='utf-8')
@@ -48,10 +48,10 @@ assert scales.read_text(encoding='utf-16')==old_scales,'merge install reset modu
 assert (T/'bootstrap-actions.txt').read_text().count('!Draggable')==5,'upgrade reset user movement locks'
 (user/'docs').mkdir(exist_ok=True)
 checks=[]
-for name in ['--selftest-module-scaling','--selftest-compact-panels','--selftest-unified-date','--selftest-desktop-calendar','--selftest-tasks15','--selftest-tasks15-extra','--selftest-calendar14','--selftest-pomodoro','--selftest-v4','--selftest-v7','--selftest-hotbar','--selftest-catalog12','--selftest-tracking']:
+for name in ['--selftest-input-repair','--selftest-module-scaling','--selftest-compact-panels','--selftest-unified-date','--selftest-desktop-calendar','--selftest-tasks15','--selftest-tasks15-extra','--selftest-calendar14','--selftest-pomodoro','--selftest-v4','--selftest-v7','--selftest-hotbar','--selftest-catalog12','--selftest-tracking']:
  run(name);checks.append({'test':name,'exit':0});print('NO-FONT PACKAGE '+name+' EXIT=0',flush=True)
 assert before==file.read_bytes(),'Tests changed top-level fixture profile'
-assert live==(p.ROOT/'data/desktop.json').read_bytes(),'Live data changed concurrently; inspect rather than restore'
+assert live==((p.ROOT/'data/desktop.json').read_bytes() if (p.ROOT/'data/desktop.json').exists() else None),'Live data changed concurrently; inspect rather than restore'
 result={'passed':True,'package_sha256':p.sha(package),'fresh_profile':True,'unicode_path':True,'no_font_binaries':True,'no_developer_path_dependency':True,'bootstrap_five_modules':True,'merge_upgrade_preserves_data':True,'all_packaged_suites':checks,'live_data_unchanged':True,'bootstrap_action_target':'isolated stub; real Rainmeter skins separately tested'}
 p.write_json(T/'PASS.json',result);p.write_json(p.ROOT/'dist/package-tests.json',result)
 p.write_json(p.ROOT/'docs/package-install-test.json',dict(result,test_directory=str(T)))

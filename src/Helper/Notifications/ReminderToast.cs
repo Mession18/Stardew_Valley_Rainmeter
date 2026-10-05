@@ -197,7 +197,14 @@ class ReminderToast : ParchmentForm
 {
     readonly System.Windows.Forms.Timer closeTimer;
     readonly Rectangle working;
-    protected override Rectangle? ModuleWorkingArea { get { return working; } }
+    protected override Rectangle? ModuleWorkingArea
+    {
+        get
+        {
+            return working;
+        }
+    }
+
     readonly ReminderText body;
     int idleSeconds;
     public string FullMessage { get; private set; }
@@ -234,7 +241,13 @@ class ReminderToast : ParchmentForm
         }
     }
 
-    protected override bool AllowTitleDrag { get { return true; } }
+    protected override bool AllowTitleDrag
+    {
+        get
+        {
+            return true;
+        }
+    }
 
     [System.Runtime.InteropServices.DllImport("user32.dll")]
     static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int w, int height, uint flags);

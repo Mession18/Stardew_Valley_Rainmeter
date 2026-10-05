@@ -35,7 +35,7 @@ def click(h,x,y):
 def capture(name):
  from PIL import ImageGrab
  ImageGrab.grab(bbox=(50,50,1450,1400)).save(T/(name+'.png'))
-mods=['Calendar','Agenda','Clock','Hotbar','Vitals'];targets={};handles={};live=(R/'data/desktop.json').read_bytes();pt=W.POINT();u.GetCursorPos(C.byref(pt))
+mods=['Calendar','Agenda','Clock','Hotbar','Vitals'];targets={};handles={};live=((R/'data/desktop.json').read_bytes() if (R/'data/desktop.json').exists() else None);pt=W.POINT();u.GetCursorPos(C.byref(pt))
 run(exe,'--module-init');run(exe,'--desktop-init');run(exe,'--desktop-select','2026-10-08')
 try:
  for i,mod in enumerate(mods):
@@ -80,5 +80,5 @@ finally:
    for f in target.iterdir():f.unlink()
    target.rmdir()
  u.SetCursorPos(pt.x,pt.y)
- assert live==(R/'data/desktop.json').read_bytes()
+ assert live==((R/'data/desktop.json').read_bytes() if (R/'data/desktop.json').exists() else None)
  print('PROBE_DIR='+str(T),flush=True)

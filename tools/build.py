@@ -35,7 +35,10 @@ def compile_helper():
     # The native input bridge is unchanged; do not regenerate or reload its pinned DLL.
     native = p.SOURCE / '@Resources/Tools/MessionStardewDrop.dll'
     copy_changed(native, output / native.name)
-    p.write_json(p.BUILD / 'build-info.json', {'built_at': datetime.now().isoformat(), 'version': p.CONFIG['version'], 'helper_sha256': p.sha(destination), 'native_sha256': p.sha(native), 'sources': {str(s.relative_to(p.ROOT)): p.sha(s) for s in sources}})
+    verified = sources + [p.ROOT / p.CONFIG['native_source'], p.ROOT / 'config/build.json', p.ROOT / 'config/runtime-assets.json']
+    verified += [p.SOURCE / module / (module + '.ini') for module in p.MODULES]
+    verified += [p.SOURCE / '@Resources' / name for name in p.resource_manifest()['resources']]
+    p.write_json(p.BUILD / 'build-info.json', {'built_at': datetime.now().isoformat(), 'version': p.CONFIG['version'], 'helper_sha256': p.sha(destination), 'native_sha256': p.sha(native), 'sources': {str(s.relative_to(p.ROOT)): p.sha(s) for s in verified}})
     return destination
 
 

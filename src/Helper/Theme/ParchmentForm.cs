@@ -26,58 +26,134 @@ partial class ParchmentForm : UnitForm
 
     protected string TitleText = "任务日志";
     bool closeArmed;
-    protected virtual Rectangle? ModuleWorkingArea { get { return null; } }
+    protected virtual Rectangle? ModuleWorkingArea
+    {
+        get
+        {
+            return null;
+        }
+    }
+
     bool moduleReady;
     DialogModuleState moduleState;
     ContextMenuStrip moduleMenu;
-    public bool ModuleLocked { get { return moduleState != null && moduleState.locked; } }
-    public double ModuleScale { get { return UiUnits.Factor(this); } }
+    public bool ModuleLocked
+    {
+        get
+        {
+            return moduleState != null && moduleState.locked;
+        }
+    }
+
+    public double ModuleScale
+    {
+        get
+        {
+            return UiUnits.Factor(this);
+        }
+    }
+
     public void SetModuleScale(double value)
     {
-        if(value<.5||value>2.5||Double.IsNaN(value)||Double.IsInfinity(value))throw new ArgumentOutOfRangeException("value");
-        UiUnits.Apply(this,value);
-        if (moduleState == null) moduleState = new DialogModuleState();
-        moduleState.scale=value;
-        if (TopLevel) { DialogModules.PlaceOnScreen(this,ModuleWorkingArea); DialogModules.Save(GetType().Name,moduleState); }
+        if (value < .5 || value > 2.5 || Double.IsNaN(value) || Double.IsInfinity(value))
+            throw new ArgumentOutOfRangeException("value");
+        UiUnits.Apply(this, value);
+        if (moduleState == null)
+            moduleState = new DialogModuleState();
+        moduleState.scale = value;
+        if (TopLevel)
+        {
+            DialogModules.PlaceOnScreen(this, ModuleWorkingArea);
+            DialogModules.Save(GetType().Name, moduleState);
+        }
     }
+
     protected override void OnLoad(EventArgs e)
     {
         base.OnLoad(e);
-        if (!TopLevel) return;
-        moduleState=DialogModules.Load(GetType().Name);
-        if (Math.Abs(moduleState.scale-1)>.0001) UiUnits.Apply(this,moduleState.scale);
-        if (moduleState.positioned) Location=new Point(moduleState.x,moduleState.y);
-        DialogModules.PlaceOnScreen(this,ModuleWorkingArea);moduleReady=true;
+        if (!TopLevel)
+            return;
+        moduleState = DialogModules.Load(GetType().Name);
+        if (Math.Abs(moduleState.scale - 1) > .0001)
+            UiUnits.Apply(this, moduleState.scale);
+        if (moduleState.positioned)
+            Location = new Point(moduleState.x, moduleState.y);
+        DialogModules.PlaceOnScreen(this, ModuleWorkingArea);
+        moduleReady = true;
     }
+
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
         if (moduleReady && TopLevel)
         {
             // A notification keeps its bottom-right automatic position unless explicitly moved.
-            moduleState.x=Left;moduleState.y=Top;
-            moduleState.positioned=GetType().Name!="ReminderToast" || moduleState.positioned;
-            DialogModules.Save(GetType().Name,moduleState);
+            moduleState.x = Left;
+            moduleState.y = Top;
+            moduleState.positioned = GetType().Name != "ReminderToast" || moduleState.positioned;
+            DialogModules.Save(GetType().Name, moduleState);
         }
-        if (moduleMenu!=null) { var menu=moduleMenu;moduleMenu=null;BeginDisposeMenu(menu); }
+
+        if (moduleMenu != null)
+        {
+            var menu = moduleMenu;
+            moduleMenu = null;
+            BeginDisposeMenu(menu);
+        }
+
         base.OnFormClosed(e);
     }
-    static void BeginDisposeMenu(ContextMenuStrip menu) { if (!menu.IsDisposed) { if(menu.Visible)menu.Close();menu.Dispose(); } }
+
+    static void BeginDisposeMenu(ContextMenuStrip menu)
+    {
+        if (!menu.IsDisposed)
+        {
+            if (menu.Visible)
+                menu.Close();
+            menu.Dispose();
+        }
+    }
+
     void ShowModuleMenu(Point at)
     {
-        if (!TopLevel) return;
-        if (moduleMenu==null)
+        if (!TopLevel)
+            return;
+        if (moduleMenu == null)
         {
-            moduleMenu=WoodStyle.Menu();
-            foreach(int percent in new[]{50,75,100,125,150,175,200})
+            moduleMenu = WoodStyle.Menu();
+            foreach (int percent in new[]
             {
-                int selected=percent;var item=moduleMenu.Items.Add(percent+"% 等比例大小");
-                item.Click+=(s,e)=>BeginInvoke(new Action(()=> { if(!IsDisposed)SetModuleScale(selected/100.0); }));
+                50,
+                75,
+                100,
+                125,
+                150,
+                175,
+                200
             }
+
+            )
+            {
+                int selected = percent;
+                var item = moduleMenu.Items.Add(percent + "% 等比例大小");
+                item.Click += (s, e) => BeginInvoke(new Action(() =>
+                {
+                    if (!IsDisposed)
+                        SetModuleScale(selected / 100.0);
+                }));
+            }
+
             moduleMenu.Items.Add(new ToolStripSeparator());
-            var locked=moduleMenu.Items.Add("锁定 / 解锁窗口位置");
-            locked.Click+=(s,e)=> { if(moduleState==null)moduleState=new DialogModuleState();moduleState.locked=!moduleState.locked;DialogModules.Save(GetType().Name,moduleState); };
+            var locked = moduleMenu.Items.Add("锁定 / 解锁窗口位置");
+            locked.Click += (s, e) =>
+            {
+                if (moduleState == null)
+                    moduleState = new DialogModuleState();
+                moduleState.locked = !moduleState.locked;
+                DialogModules.Save(GetType().Name, moduleState);
+            };
         }
-        moduleMenu.Show(this,UiUnits.ToPixels(this,at));
+
+        moduleMenu.Show(this, UiUnits.ToPixels(this, at));
     }
 
     protected virtual bool AllowTitleDrag
@@ -122,7 +198,8 @@ partial class ParchmentForm : UnitForm
 
         if (e.Y < 74 && AllowTitleDrag && !ModuleLocked)
         {
-            if(moduleState!=null)moduleState.positioned=true;
+            if (moduleState != null)
+                moduleState.positioned = true;
             Native.ReleaseCapture();
             Native.SendMessage(Handle, 0xA1, new IntPtr(2), IntPtr.Zero);
         }
@@ -131,7 +208,12 @@ partial class ParchmentForm : UnitForm
     protected override void OnUnitMouseUp(MouseEventArgs e)
     {
         base.OnUnitMouseUp(e);
-        if(e.Button==MouseButtons.Right && e.Y<74) { ShowModuleMenu(e.Location); return; }
+        if (e.Button == MouseButtons.Right && e.Y < 74)
+        {
+            ShowModuleMenu(e.Location);
+            return;
+        }
+
         bool armed = closeArmed;
         closeArmed = false;
         if (!armed || e.Button != MouseButtons.Left)
