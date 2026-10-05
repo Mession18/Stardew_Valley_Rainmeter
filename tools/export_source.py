@@ -23,6 +23,8 @@ def main():
         if path.suffix in ('.py','.cs'):include(path.relative_to(p.ROOT).as_posix())
     for name in ('docs/CODEX_CONTEXT.md','docs/DEVELOPMENT_ARCHIVE.md'):
         include(name)
+    for name in ('task-editor.png','lunar-picker.png','task-filter.png','icon-library.png'):
+        include('docs/images/'+name)
     manifest=p.resource_manifest()
     manifest['resources']=[name for name in manifest['resources'] if not name.startswith('Fonts/') and Path(name).suffix.lower() not in package.FONT_SUFFIXES]
     for name in manifest['resources']:
